@@ -5,6 +5,7 @@ export const fallbackFirebaseConfig = {
   storageBucket: 'mega-puzzle-game.firebasestorage.app',
   messagingSenderId: '198315861844',
   appId: '1:198315861844:web:6984fde1ed791d26fc8ac1',
+  databaseURL: 'https://mega-puzzle-game-default-rtdb.asia-southeast1.firebasedatabase.app',
 };
 
 export const fallbackAppId = 'mega-puzzle-default';
