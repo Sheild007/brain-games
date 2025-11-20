@@ -1,48 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Lora:wght@400;500;600;700&display=swap');
+@import url('https://fonts.cdnfonts.com/css/arcade-gamer');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #0f172a;
-  background-color: #0f172a;
+  font-family: 'Lora', 'VT323', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #e7bfe4;
+  background-color: #120524;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --font-sans: 'Space Grotesk';
+  --font-display: 'Arcade Gamer', 'Press Start 2P';
+  --font-body: 'Lora';
+  --font-mono: 'VT323';
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #0f172a;
+  background-color: #120524;
+  background-image:
+    radial-gradient(circle at 20% 20%, #8d23e6 0%, transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(254, 149, 246, 0.6) 0%, transparent 45%),
+    linear-gradient(180deg, #2a044a 0%, #3b0f73 45%, #120524 100%);
+  color: #e7bfe4;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 48px,
+      rgba(255, 255, 255, 0.05) 48px,
+      rgba(255, 255, 255, 0.05) 49px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 48px,
+      rgba(255, 255, 255, 0.05) 48px,
+      rgba(255, 255, 255, 0.05) 49px
+    );
+  opacity: 0.2;
+  pointer-events: none;
 }
 
 #root {
   min-height: 100vh;
+  position: relative;
 }
 
 ::selection {
   background-color: #fbbf24;
   color: #0f172a;
-}
-
-.line-clamp-3,
-.line-clamp-4 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-3 {
-  -webkit-line-clamp: 3;
-}
-
-.line-clamp-4 {
-  -webkit-line-clamp: 4;
 }
 
 @keyframes fadeIn {
@@ -58,4 +74,77 @@ body {
 
 .animate-fade-in {
   animation: fadeIn 0.35s ease-out both;
+}
+
+.pixel-panel {
+  background: linear-gradient(180deg, #6141ac 0%, #491c5b 100%);
+  border: 4px solid #ffd100;
+  box-shadow: 0 0 0 4px #3b0f73, 0 8px 0 #3b0f73, 0 12px 25px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.pixel-panel::before,
+.pixel-panel::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 6px;
+  left: 0;
+  background: repeating-linear-gradient(90deg, #ffd100, #ffd100 8px, #fe95f6 8px, #fe95f6 16px);
+}
+
+.pixel-panel::before {
+  top: -10px;
+}
+
+.pixel-panel::after {
+  bottom: -10px;
+}
+
+.pixel-border {
+  border: 4px solid #ffd100;
+  box-shadow: 0 0 0 4px #8d23e6;
+}
+
+.pixel-grid {
+  background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 209, 0, 0.08),
+      rgba(255, 209, 0, 0.08) 6px,
+      transparent 6px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 209, 0, 0.08),
+      rgba(255, 209, 0, 0.08) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+}
+
+.pixel-bricks {
+  background-image: linear-gradient(#8d23e6 0.5px, transparent 0),
+    linear-gradient(90deg, #8d23e6 0.5px, transparent 0);
+  background-size: 16px 16px;
+  background-color: #491c5b;
+}
+
+.pixel-cloud {
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
+}
+
+.line-clamp-3,
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  -webkit-line-clamp: 3;
+}
+
+.line-clamp-4 {
+  -webkit-line-clamp: 4;
 }
