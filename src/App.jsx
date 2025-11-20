@@ -26,6 +26,9 @@ import {
   query,
   serverTimestamp,
 } from 'firebase/firestore';
+import gdgLogo from './assets/GDG logo.svg';
+import skylineSvg from './assets/2.svg';
+import brainGamesImage from './assets/4.svg';
 import { fallbackAppId, fallbackFirebaseConfig } from './config/firebase';
 
 const puzzleData = {
@@ -146,6 +149,23 @@ const PixelHeart = ({ filled }) => (
 
 const PixelCoin = () => (
   <div className="w-4 h-4 bg-pixel-coin rounded-full border-2 border-pixel-glow shadow-[0_0_8px_rgba(255,223,117,0.8)]" />
+);
+
+const CornerEmblems = () => (
+  <div className="pointer-events-none absolute inset-0 z-20">
+    <img
+    src={gdgLogo}
+    alt="GDG"
+    className="absolute -top-4 -left-14 w-72 max-w-[140vw] drop-shadow-[0_12px_22px_rgba(0,0,0,0.5)]"
+    loading="lazy"
+  />
+    <img
+      src={skylineSvg}
+      alt="Brain Games Skyline"
+      className="absolute top 2 right-8 w-48 max-w-[60vw] drop-shadow-[0_12px_20px_rgba(0,0,0,0.35)]"
+      loading="lazy"
+    />
+  </div>
 );
 
 const resolveFirebaseConfig = () => {
@@ -443,19 +463,23 @@ const MegaPuzzleGame = () => {
   if (!isRegistered) {
     return (
       <div className="relative min-h-screen bg-gradient-to-b from-pixel-abyss via-pixel-void to-black text-pixel-petal font-body overflow-hidden flex items-center justify-center p-4">
+        <CornerEmblems />
         <PixelBackdrop />
         <PixelGround />
         <div className="relative z-10 pixel-panel max-w-xl w-full text-center px-10 py-12 font-body">
-          <div className="flex items-center justify-center gap-3 mb-4 text-pixel-coin">
-            <Trophy className="w-10 h-10 drop-shadow-[0_0_10px_rgba(255,209,0,0.7)]" />
-            <span className="font-display text-base tracking-widest">Mega Puzzle</span>
+          <div className="mb-6">
+            <img
+              src={brainGamesImage}
+              alt="GDG Brain Games"
+              className="w-60 max-w-[80%] mx-auto mb-4 drop-shadow-[0_12px_22px_rgba(0,0,0,0.5)]"
+            />
           </div>
-          <h1 className="font-display text-2xl text-pixel-glow leading-tight mb-3">
-            BRAIN GAMES ARE LOADING...
+          <h1 className="font-display text-2xl text-pixel-glow leading-tight mb-2">
+            GDG Brain Games
           </h1>
-          <p className="text-pixel-petal/90 text-base mb-8 uppercase tracking-wide">
-            Register your squad to enter the neon dungeon.
-          </p>
+          <h2 className="font-display text-lg text-pixel-petal/90 mb-8">
+            Mega Puzzle
+          </h2>
 
           <div className="text-left mb-8">
             <label className="block text-[11px] font-display text-pixel-coin tracking-[0.25em] mb-3">
@@ -483,10 +507,6 @@ const MegaPuzzleGame = () => {
           >
             ENTER EVENT
           </button>
-
-          <p className="mt-6 text-[11px] tracking-[0.3em] text-pixel-petal/70 uppercase">
-            limited slots · bring your crew
-          </p>
         </div>
       </div>
     );
@@ -495,13 +515,14 @@ const MegaPuzzleGame = () => {
   if (gameState === 'intro') {
     return (
       <div className="relative min-h-screen bg-gradient-to-b from-pixel-abyss via-pixel-void to-black text-pixel-petal font-body overflow-hidden flex items-center justify-center p-4">
+        <CornerEmblems />
         <PixelBackdrop />
         <PixelGround />
         <div className="relative z-10 pixel-panel max-w-3xl w-full text-center px-10 py-12">
           <p className="text-sm uppercase tracking-[0.5em] text-pixel-petal/70 mb-4">INITIATING</p>
           <h1 className="font-display text-3xl text-pixel-glow mb-2">WELCOME, {teamName}</h1>
           <p className="text-pixel-petal/90 font-body text-base mb-10">
-            Tune in, lock on, and prepare for the neon brain scramble.
+             Ready up. The mega puzzle mode is live, and only the sharpest survive.
           </p>
 
           <div className="grid md:grid-cols-2 gap-6 text-left mb-10">
@@ -553,6 +574,7 @@ const MegaPuzzleGame = () => {
 
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-pixel-abyss via-pixel-void to-black text-pixel-petal font-body overflow-hidden">
+      <CornerEmblems />
       <PixelBackdrop />
       <PixelGround />
 
@@ -564,10 +586,12 @@ const MegaPuzzleGame = () => {
         )}
 
         {resetMsg && (
-          <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 pixel-panel text-center px-10 py-8">
-            <AlertCircle className="w-12 h-12 mx-auto mb-4 text-pixel-pop drop-shadow-[0_0_12px_rgba(254,149,246,0.8)]" />
-            <h3 className="font-display text-xl text-pixel-coin mb-1">WRONG PATH!</h3>
-            <p className="uppercase tracking-[0.4em] text-xs">Board Reset Initiated</p>
+          <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
+            <div className="pixel-panel text-center px-10 py-8 pointer-events-auto">
+              <AlertCircle className="w-12 h-12 mx-auto mb-4 text-pixel-pop drop-shadow-[0_0_12px_rgba(254,149,246,0.8)]" />
+              <h3 className="font-display text-xl text-pixel-coin mb-1">WRONG PATH!</h3>
+              <p className="uppercase tracking-[0.4em] text-xs">Board Reset Initiated</p>
+            </div>
           </div>
         )}
 
