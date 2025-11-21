@@ -65,7 +65,7 @@ const puzzleData = {
   E4: { id: 'E4', text: '**TRUE** 2 + 2 = 4', isTrue: true },
   E5: {
     id: 'E5',
-    text: '**FALSE** If you complete this quiz fast enough, you will win $1000.',
+    text: '**FALSE** If you complete this quiz fast enough, you are the smartest person in the room.',
     isTrue: false,
   },
 };
